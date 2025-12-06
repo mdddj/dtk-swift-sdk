@@ -41,7 +41,7 @@ DTK Swift SDK 是一个为 Apple 平台开发者提供的现代化、类型安�
 
 1. 打开 Xcode 项目
 2. 选择 `File` > `Add Packages...`
-3. 输入仓库 URL: `https://github.com/yourusername/dtk-swift-sdk.git`
+3. 输入仓库 URL: `https://github.com/mdddj/dtk-swift-sdk.git`
 4. 选择版本规则（推荐使用最新版本）
 5. 点击 `Add Package`
 
@@ -49,7 +49,7 @@ DTK Swift SDK 是一个为 Apple 平台开发者提供的现代化、类型安�
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/yourusername/dtk-swift-sdk.git", from: "1.0.0")
+    .package(url: "https://github.com/mdddj/dtk-swift-sdk.git", from: "1.0.0")
 ]
 ```
 
@@ -456,7 +456,7 @@ swift test
 
 完整的 API 文档请访问：
 
-- [在线文档](https://yourusername.github.io/dtk-swift-sdk/documentation/dtkswiftsdk/)
+- [在线文档](https://mdddj.github.io/dtk-swift-sdk/documentation/dtkswiftsdk/)
 - [折淘客官方 API 文档](https://www.dataoke.com/kfpt/api-d.html)
 
 ## 🤝 贡献
@@ -502,9 +502,8 @@ await withTaskGroup(of: ConvertResponse?.self) { group in
 
 如有问题或建议，请通过以下方式联系：
 
-- 提交 [GitHub Issue](https://github.com/yourusername/dtk-swift-sdk/issues)
-- 发送邮件至: support@example.com
+- 提交 [GitHub Issue](https://github.com/mdddj/dtk-swift-sdk/issues)
 
 ---
 
-Made with ❤️ by [Your Name](https://github.com/yourusername)
+Made with ❤️ by [mdddj](https://github.com/mdddj)
