@@ -1,0 +1,10 @@
+# Platforms module
+# This directory contains platform-specific API implementations
+# - Taobao
+# - JD
+# - Pinduoduo
+# - Douyin
+# - Vip
+# - Meituan
+# - Kaola
+# - Eleme
