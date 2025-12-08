@@ -21,7 +21,7 @@ public final class DTKClientBuilder {
     // MARK: - Default Values
     
     /// 默认 API 基础 URL
-    internal static let defaultBaseURL = URL(string: "https://openapi.dataoke.com")!
+    internal static let defaultBaseURL = URL(string: "https://api.zhetaoke.com:10003")!
     
     /// 默认超时时间（秒）
     internal static let defaultTimeout: TimeInterval = 30.0
