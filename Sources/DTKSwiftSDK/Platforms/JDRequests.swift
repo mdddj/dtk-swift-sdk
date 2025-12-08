@@ -15,7 +15,7 @@ import Foundation
 public struct JDConvertRequest: DTKRequest {
     public typealias Response = JDConvertResponse
     
-    public let path = "/api/open_jingdongzhuanlian.ashx"
+    public let path = "/api/open_jing_union_open_promotion_byunionid_get.ashx"
     public let method = HTTPMethod.get
     
     // MARK: - Required Parameters
@@ -153,7 +153,7 @@ public struct JDConvertRequest: DTKRequest {
 public struct JingfenGoodsRequest: DTKRequest {
     public typealias Response = JingfenGoodsResponse
     
-    public let path = "/api/open_jingfenjingxuan.ashx"
+    public let path = "/api/open_jing_union_open_goods_jingfen_query.ashx"
     public let method = HTTPMethod.get
     
     // MARK: - Required Parameters
@@ -295,7 +295,7 @@ public struct JingfenGoodsRequest: DTKRequest {
 public struct JDGoodsDetailRequest: DTKRequest {
     public typealias Response = JDGoodsDetailResponse
     
-    public let path = "/api/open_jingdongxiangqing.ashx"
+    public let path = "/api/open_jd_union_open_goods_bigfield_query.ashx"
     public let method = HTTPMethod.get
     
     // MARK: - Required Parameters
@@ -368,7 +368,7 @@ public struct JDGoodsDetailRequest: DTKRequest {
 public struct JDHotGoodsRequest: DTKRequest {
     public typealias Response = JDHotGoodsResponse
     
-    public let path = "/api/open_jingdonghuobao.ashx"
+    public let path = "/api/open_jing_goods_list.ashx"
     public let method = HTTPMethod.get
     
     // MARK: - Optional Parameters
@@ -491,7 +491,7 @@ public struct JDHotGoodsRequest: DTKRequest {
 public struct JDOrderQueryRequest: DTKRequest {
     public typealias Response = JDOrderResponse
     
-    public let path = "/api/open_jingdongdingdan.ashx"
+    public let path = "/api/open_jing_union_openz_order_row_query.ashx"
     public let method = HTTPMethod.get
     
     // MARK: - Required Parameters
