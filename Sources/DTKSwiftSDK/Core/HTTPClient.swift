@@ -3,7 +3,7 @@ import Foundation
 /// HTTP 客户端
 ///
 /// 封装 URLSession，提供类型安全的 HTTP 请求功能。
-/// 支持 GET 和 POST 方法，自动处理 JSON 编解码，集成重试机制。
+/// 支持 GET 和 POST 方法，自动处理 JSON 编解码，集成重试机制和日志记录。
 internal final class HTTPClient {
     // MARK: - Properties
     
@@ -19,6 +19,9 @@ internal final class HTTPClient {
     /// 重试策略
     private let retryPolicy: RetryPolicy
     
+    /// 请求日志记录器
+    private let logger: DTKRequestLogger?
+    
     /// JSON 解码器
     private let decoder: JSONDecoder
     
@@ -30,10 +33,12 @@ internal final class HTTPClient {
     ///   - baseURL: API 基础 URL
     ///   - timeout: 请求超时时间（秒）
     ///   - retryPolicy: 重试策略
-    init(baseURL: URL, timeout: TimeInterval, retryPolicy: RetryPolicy) {
+    ///   - logger: 请求日志记录器（可选）
+    init(baseURL: URL, timeout: TimeInterval, retryPolicy: RetryPolicy, logger: DTKRequestLogger? = nil) {
         self.baseURL = baseURL
         self.timeout = timeout
         self.retryPolicy = retryPolicy
+        self.logger = logger
         
         // 配置 URLSession
         let configuration = URLSessionConfiguration.default
@@ -143,40 +148,62 @@ internal final class HTTPClient {
     /// - Returns: 解码后的响应对象
     /// - Throws: DTKError
     private func performRequest<T: Decodable>(_ request: URLRequest) async throws -> T {
+        // 记录请求日志
+        logger?.logRequest(request)
+        let startTime = CFAbsoluteTimeGetCurrent()
+        
         let (data, response): (Data, URLResponse)
         
         do {
             (data, response) = try await session.data(for: request)
         } catch let urlError as URLError {
-            throw DTKError.from(urlError: urlError)
+            let duration = CFAbsoluteTimeGetCurrent() - startTime
+            let error = DTKError.from(urlError: urlError)
+            logger?.logError(error, request: request, duration: duration)
+            throw error
         } catch {
-            throw DTKError.networkError(error)
+            let duration = CFAbsoluteTimeGetCurrent() - startTime
+            let networkError = DTKError.networkError(error)
+            logger?.logError(networkError, request: request, duration: duration)
+            throw networkError
         }
         
         // 检查响应状态
         guard let httpResponse = response as? HTTPURLResponse else {
-            throw DTKError.networkError(URLError(.badServerResponse))
+            let duration = CFAbsoluteTimeGetCurrent() - startTime
+            let error = DTKError.networkError(URLError(.badServerResponse))
+            logger?.logError(error, request: request, duration: duration)
+            throw error
         }
+        
+        let duration = CFAbsoluteTimeGetCurrent() - startTime
         
         // 检查 HTTP 状态码
         guard (200...299).contains(httpResponse.statusCode) else {
             // 尝试解析 API 错误响应
             if let errorResponse = try? decoder.decode(APIErrorResponse.self, from: data) {
-                throw DTKError.apiError(
+                let error = DTKError.apiError(
                     code: errorResponse.code ?? httpResponse.statusCode,
                     message: errorResponse.message ?? "未知错误",
                     subCode: errorResponse.subCode,
                     subMessage: errorResponse.subMessage
                 )
+                logger?.logResponse(httpResponse, data: data, duration: duration)
+                throw error
             }
             
-            throw DTKError.apiError(
+            let error = DTKError.apiError(
                 code: httpResponse.statusCode,
                 message: "HTTP 错误: \(httpResponse.statusCode)",
                 subCode: nil,
                 subMessage: nil
             )
+            logger?.logResponse(httpResponse, data: data, duration: duration)
+            throw error
         }
+        
+        // 记录成功响应日志
+        logger?.logResponse(httpResponse, data: data, duration: duration)
         
         // 解码响应数据
         do {

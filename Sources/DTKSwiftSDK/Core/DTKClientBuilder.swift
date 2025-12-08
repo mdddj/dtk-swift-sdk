@@ -43,6 +43,9 @@ public final class DTKClientBuilder {
     /// 重试策略（可选，默认使用 defaultRetryPolicy）
     internal var retryPolicy: RetryPolicy?
     
+    /// 请求日志记录器（可选）
+    internal var requestLogger: DTKRequestLogger?
+    
     // MARK: - Initialization
     
     /// 创建客户端构建器
@@ -104,6 +107,32 @@ public final class DTKClientBuilder {
     @discardableResult
     public func retryPolicy(_ policy: RetryPolicy) -> Self {
         self.retryPolicy = policy
+        return self
+    }
+    
+    /// 设置请求日志记录器
+    ///
+    /// - Parameter logger: 日志记录器实例
+    /// - Returns: 构建器实例（支持链式调用）
+    ///
+    /// ## 示例
+    /// ```swift
+    /// // 使用默认日志记录器
+    /// let builder = DTKClientBuilder(appKey: "your-app-key")
+    ///     .requestLogger(.basic)
+    ///
+    /// // 使用完整日志记录器
+    /// let builder = DTKClientBuilder(appKey: "your-app-key")
+    ///     .requestLogger(.body)
+    ///
+    /// // 使用自定义日志记录器
+    /// let customLogger = DefaultDTKRequestLogger(logLevel: .headers, prefix: "[MyApp]")
+    /// let builder = DTKClientBuilder(appKey: "your-app-key")
+    ///     .requestLogger(customLogger)
+    /// ```
+    @discardableResult
+    public func requestLogger(_ logger: DTKRequestLogger) -> Self {
+        self.requestLogger = logger
         return self
     }
     

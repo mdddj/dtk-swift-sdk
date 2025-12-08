@@ -156,7 +156,8 @@ public final class DTKClient {
         self.httpClient = HTTPClient(
             baseURL: self.baseURL,
             timeout: self.timeout,
-            retryPolicy: self.retryPolicy
+            retryPolicy: self.retryPolicy,
+            logger: builder.requestLogger
         )
     }
 }
