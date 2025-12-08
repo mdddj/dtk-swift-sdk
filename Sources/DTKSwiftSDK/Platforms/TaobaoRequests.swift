@@ -588,7 +588,7 @@ public struct ParseItemIDRequest: DTKRequest {
 public struct SearchGoodsRequest: DTKRequest {
     public typealias Response = SearchGoodsResponse
     
-    public let path = "/api/open_shangpinsousuo.ashx"
+    public let path = "/api/api_quanwang.ashx"
     public let method = HTTPMethod.get
     
     // MARK: - Required Parameters
